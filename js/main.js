@@ -49,6 +49,7 @@ if (galleries.length && typeof HTMLDialogElement !== "undefined" &&
     <div class="viewer-controls">
       <button type="button" data-move="-1">Previous</button>
       <button type="button" data-move="1">Next</button>
+      <a class="viewer-full" target="_blank" rel="noopener">Open full size <span class="sr-only">(new tab)</span></a>
       <button type="button" class="viewer-close" autofocus>Close image</button>
     </div>
     <figure><img alt=""><figcaption class="viewer-caption" aria-live="polite"></figcaption></figure>`;
@@ -59,6 +60,7 @@ if (galleries.length && typeof HTMLDialogElement !== "undefined" &&
   const previous = viewer.querySelector("[data-move='-1']");
   const next = viewer.querySelector("[data-move='1']");
   const close = viewer.querySelector(".viewer-close");
+  const full = viewer.querySelector(".viewer-full");
   let items = [];
   let current = 0;
   let opener;
@@ -68,6 +70,7 @@ if (galleries.length && typeof HTMLDialogElement !== "undefined" &&
     const item = items[current];
     const thumbnail = item.querySelector("img");
     photo.src = item.href;
+    full.href = item.href;
     photo.alt = thumbnail.alt;
     const detail = item.closest("figure").querySelector("figcaption").textContent.trim();
     caption.textContent = (items.length > 1 ? `${current + 1} of ${items.length}. ` : "") + detail;
@@ -107,4 +110,38 @@ if (galleries.length && typeof HTMLDialogElement !== "undefined" &&
     photo.removeAttribute("src");
     opener?.focus();
   });
+}
+
+const credentialControls = document.querySelector(".credential-controls");
+const credentialList = document.querySelector(".credential-list");
+if (credentialControls && credentialList) {
+  const cards = [...credentialList.querySelectorAll(".credential-card")];
+  const search = credentialControls.querySelector("input");
+  const category = credentialControls.querySelector("[data-category-filter]");
+  const order = credentialControls.querySelector("[data-order]");
+  const results = document.querySelector(".credential-results");
+
+  function updateCredentials() {
+    const query = search.value.trim().toLocaleLowerCase("en-SG");
+    const sorted = [...cards];
+    if (order.value !== "featured") {
+      const direction = order.value === "newest" ? -1 : 1;
+      sorted.sort((a, b) => direction * a.dataset.date.localeCompare(b.dataset.date));
+    }
+    let visible = 0;
+    for (const card of sorted) {
+      const matchesCategory = !category.value || card.dataset.category === category.value;
+      const searchText = card.dataset.search.toLocaleLowerCase("en-SG");
+      card.hidden = !matchesCategory || !searchText.includes(query);
+      if (!card.hidden) visible++;
+    }
+    credentialList.append(...sorted);
+    results.textContent = visible ? `${visible} of ${cards.length} credentials shown` : "No matching credentials.";
+  }
+
+  search.addEventListener("input", updateCredentials);
+  category.addEventListener("change", updateCredentials);
+  order.addEventListener("change", updateCredentials);
+  credentialControls.hidden = false;
+  updateCredentials();
 }

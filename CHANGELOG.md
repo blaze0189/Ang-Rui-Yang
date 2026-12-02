@@ -1,5 +1,13 @@
 # Portfolio Changelog
 
+## V0.3
+
+- Added a Credentials collection with searchable, sortable and category-filtered certificate cards for private review. Covered academic and skills awards, computing and AI course completions, leadership and student development, service, and competition records.
+- Prepared redacted thumbnails and full-size certificate derivatives. Consolidated two records of the same 2019 Fun Wheels participation.
+- Added the original ICO across the site and a lightweight project-specific Aerotech logo. Preserved the personal text wordmark.
+- Extended the local preview with expedition evidence and kept historical Aerotech versions, named testimonials and current project restrictions intact.
+- Added a full-size image link to the gallery viewer and documented the credential intake and approval process.
+
 ## V0.2
 
 - Corrected the Aerotech history to V0.1 (initial Onshape concept), V1.1 (Fusion 360 modelling, animation and test-scale physical prototyping), and V1.2 (ongoing development).

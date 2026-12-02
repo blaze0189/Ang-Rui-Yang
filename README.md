@@ -1,6 +1,6 @@
 # Ang Rui Yang Portfolio
 
-Portfolio V0.2 is a static website for my computing studies, professional experience and independent Aerotech project. It uses HTML, shared CSS and a small vanilla JavaScript module. Navigation, page content and expandable sections work with JavaScript disabled. No build step, framework or service is required. See the [changelog](CHANGELOG.md) and [content guide](CONTENT_GUIDE.md).
+Portfolio V0.3 is a static website for my computing studies, professional experience and independent Aerotech project. It uses HTML, shared CSS and vanilla JavaScript. Navigation, page content and links to full-size approved images work with JavaScript disabled. No build step, framework or service is required. See the [changelog](CHANGELOG.md) and [content guide](CONTENT_GUIDE.md).
 
 ## Local preview
 
@@ -20,10 +20,11 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Stop the server with Ctrl
 | `about.html` | Educational journey, interests and technical development |
 | `projects.html` and `projects/aerotech.html` | Project listing and Aerotech case study |
 | `experience.html` | Internship, service-learning and technical experience |
-| `credentials.html` | Education, recognition and testimonial availability |
+| `credentials.html` | Education, recognition, credential collection and testimonial availability |
 | `cv.html` | Professional introduction and CV release status |
 | `404.html` and `.nojekyll` | Custom missing-page response and static GitHub Pages serving |
-| `css/style.css` and `js/main.js` | Shared layout, reusable components and mobile navigation |
+| `css/style.css` and `js/main.js` | Shared layout, mobile navigation, image viewer and optional credential filtering |
+| `assets/icons/` | Original portfolio favicon and optimised Aerotech project logo |
 | `.gitignore` | Local tooling and private file safeguards |
 
 Edit content directly in its HTML page. Keep each page's title, description and H1 distinct. The header and footer are ordinary HTML so visitors can use them without JavaScript. If navigation changes, update each copy and its current-page marker. Use paths relative to the HTML file, including `../` from the case study.
@@ -62,6 +63,12 @@ Review raw media in the ignored intake first. Prepare optimised copies in a sepa
 
 For video, use `<video controls playsinline preload="metadata">` with an approved browser-compatible source and a genuine poster frame. Supply captions for informative audio and describe silent footage in text. The historical Fusion 360 animation shows **AOT V1.1**. AOT V0.1 is the earlier Onshape concept. V1.2 is the current development and requires individual asset clearance.
 
+## Credentials and branding
+
+The private credential review uses horizontal certificate cards, with the image above the text on smaller screens. The list supports category filtering, search by title or issuer, and date sorting. The public source retains a pending-review notice until the records and derivatives are cleared. See the content guide for the audit and card structure.
+
+The supplied ICO is the shared browser favicon. The matching Aerotech wordmark image appears within its project page. The personal site navigation keeps its text wordmark. The custom 404 favicon uses the Pages base path to resolve from nested missing URLs.
+
 ## Update the CV
 
 Review a copy of the selected CV for private contacts, referee details, hidden attachments and metadata. Once the exact PDF is approved for public use, place it at `assets/documents/ang-rui-yang-cv.pdf`. Update the status panel in `cv.html` to include an accessible preview (for example, a titled `iframe.cv-preview`) and an ordinary download link. Keep the download link outside the preview so it works on mobile or when PDF embedding is unavailable. Add a last-updated date only if known.
@@ -84,6 +91,7 @@ Keep original CAD files, drawings, raw journals, budgets, supplier records, pers
 - Approved expedition photographs and permission to publish identifiable people.
 - A public-approved CV E, with its contact, graduation and portfolio placeholders resolved as appropriate.
 - Confirmation of both referees’ approval for public quotation and attribution. Add certifications or awards only when evidence is supplied.
+- Approval of individual certificate summaries and redacted images, including any verification links.
 - Selected journal entries and any reviewed experimental results. V1.2 mechanical media requires separate approval.
 
 The public source contains one case study and placeholders for assets awaiting approval. The private review copy is kept separate from the publishing source. The site has no backend.

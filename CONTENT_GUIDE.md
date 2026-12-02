@@ -35,6 +35,16 @@ Use `div.gallery-grid.evidence-grid[data-gallery]` with one figure per item. The
 
 Use an approved genuine poster for a video and enable `controls`, `playsinline` and `preload="metadata"`. Leave autoplay off. Flag any filename whose version conflicts with the confirmed case-study history.
 
+## Certificate workflow
+
+1. Read the certificate and record its title, issuer, recipient, date or period, programme, award type, duration and stated outcome. Compare copies for duplicates. Record uncertain fields locally rather than inferring them.
+2. Use the source distinction between an award, a course completion, competition participation and service. Include documented learning areas without claiming a qualification or mastery. Use a brief factual summary where the source contains limited detail.
+3. Prepare a local rendered preview for PDFs, or an orientation-corrected derivative for image sources. On a separate review copy, permanently mask signatures, private identifiers, codes and other restricted text. Visually verify the masks and the remaining facts, remove metadata, and prepare a smaller thumbnail and a legible enlargement.
+4. After explicit clearance, add the exact approved text and derivatives to Credentials. Use one `article.credential-card` inside `.credential-list` with `data-category`, sortable `data-date` and `data-search` containing issuer and title. Place one linked image in `figure.certificate-preview[data-gallery]` and the summary in `.certificate-copy`. Keep the category selectors aligned with actual cards. Do not include verification URLs without separate approval.
+5. Check reset to all categories, date ordering, empty results, no-script reading, overlay focus return and the full-size link. Check whether the change merits a selective CV mention rather than duplicating the complete credential list.
+
+The five review categories are Computing & AI, Academic & Skills Recognition, Leadership & Student Development, Volunteering & Community Service, and Competitions & Participation. Keep filename mappings and approval notes in the ignored local record. Keep both named testimonials and identifiable participant photos in local review until the applicable permissions are confirmed.
+
 ## Projects and journal
 
 Copy the existing project-card structure and create a corresponding case study. Add timeline stages only when the version, material and sequence are confirmed. Keep V0.1, V1.1 and V1.2 evidence labelled separately. For a journal entry, use the expandable pattern in the README. Include an actual date, version, milestone, technical summary, design rationale, approved original media, observations, limitations, lessons and next objectives. Clearly mark completed work, observed issues, proposed adjustments, planned tests, measured results and unverified assumptions.
