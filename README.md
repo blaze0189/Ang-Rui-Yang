@@ -1,6 +1,6 @@
 # Ang Rui Yang Portfolio
 
-Portfolio V0.3 is a static website for my computing studies, professional experience and independent Aerotech project. It uses HTML, shared CSS and vanilla JavaScript. Navigation, page content and links to full-size approved images work with JavaScript disabled. No build step, framework or service is required. See the [changelog](CHANGELOG.md) and [content guide](CONTENT_GUIDE.md).
+Portfolio V0.4 is a static website for my computing studies, professional experience and independent Aerotech project. It uses HTML, shared CSS and vanilla JavaScript. Navigation, page content and links to full-size approved images work with JavaScript disabled. No build step, framework or service is required. See the [changelog](CHANGELOG.md) and [content guide](CONTENT_GUIDE.md).
 
 ## Local preview
 
@@ -65,7 +65,7 @@ For video, use `<video controls playsinline preload="metadata">` with an approve
 
 ## Credentials and branding
 
-The private credential review uses horizontal certificate cards, with the image above the text on smaller screens. The list supports category filtering, search by title or issuer, and date sorting. The public source retains a pending-review notice until the records and derivatives are cleared. See the content guide for the audit and card structure.
+The separate credential preview features the two ITE Director’s List awards, groups the two Fun Wheels records under one entry, and links the expedition certificate to the Experience page. The collection supports search by title, issuer, year and category as well as category filtering and date sorting. The publishing source keeps certificate and identifiable-photo material separate pending clearance. See the content guide for the audit and card structure.
 
 The supplied ICO is the shared browser favicon. The matching Aerotech wordmark image appears within its project page. The personal site navigation keeps its text wordmark. The custom 404 favicon uses the Pages base path to resolve from nested missing URLs.
 
@@ -87,7 +87,7 @@ Keep original CAD files, drawings, raw journals, budgets, supplier records, pers
 
 ## Content awaiting input
 
-- Public-use decisions for the historical V0.1 and V1.1 images, animation and prototype photos.
+- Review the historical media integrated into the homepage and project pages before deploying.
 - Approved expedition photographs and permission to publish identifiable people.
 - A public-approved CV E, with its contact, graduation and portfolio placeholders resolved as appropriate.
 - Confirmation of both referees’ approval for public quotation and attribution. Add certifications or awards only when evidence is supplied.

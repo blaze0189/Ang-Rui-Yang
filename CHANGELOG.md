@@ -1,5 +1,12 @@
 # Portfolio Changelog
 
+## V0.4
+
+- Added original historical AOT V0.1 and V1.1 imagery, prototype photos and a browser-ready V1.1 animation to Projects and the Aerotech case study. The V1.2 configuration remains unpublished.
+- Reused the V1.1 render on the homepage, with its historical caption separate from the V1.2 status.
+- Updated the separate credentials preview to four verified categories, year-aware search, paired Director’s List evidence and a single Fun Wheels entry with both supporting images.
+- Matched the expedition certificate to the Experience section and included the supplied expedition and certificate photos in the private preview.
+
 ## V0.3
 
 - Added a Credentials collection with searchable, sortable and category-filtered certificate cards for private review. Covered academic and skills awards, computing and AI course completions, leadership and student development, service, and competition records.

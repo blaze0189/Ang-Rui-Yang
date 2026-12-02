@@ -122,7 +122,7 @@ if (credentialControls && credentialList) {
   const results = document.querySelector(".credential-results");
 
   function updateCredentials() {
-    const query = search.value.trim().toLocaleLowerCase("en-SG");
+    const terms = search.value.trim().toLocaleLowerCase("en-SG").split(/\s+/).filter(Boolean);
     const sorted = [...cards];
     if (order.value !== "featured") {
       const direction = order.value === "newest" ? -1 : 1;
@@ -132,7 +132,7 @@ if (credentialControls && credentialList) {
     for (const card of sorted) {
       const matchesCategory = !category.value || card.dataset.category === category.value;
       const searchText = card.dataset.search.toLocaleLowerCase("en-SG");
-      card.hidden = !matchesCategory || !searchText.includes(query);
+      card.hidden = !matchesCategory || !terms.every(term => searchText.includes(term));
       if (!card.hidden) visible++;
     }
     credentialList.append(...sorted);

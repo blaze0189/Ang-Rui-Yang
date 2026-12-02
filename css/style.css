@@ -350,7 +350,7 @@ figcaption { padding-block: .65rem; color: var(--secondary); font-size: .9375rem
 }
 .credential-results { padding: .65rem 0 .9rem; font-size: .95rem; }
 .credential-card {
-  display: grid; grid-template-columns: minmax(13rem, 28%) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(13rem, 36%) minmax(0, 1fr);
   align-items: center; gap: 1.35rem clamp(1.5rem, 5vw, 4rem);
   padding: clamp(1.3rem, 3vw, 2rem) 0; border-top: 1px solid var(--line);
 }
@@ -363,6 +363,16 @@ figcaption { padding-block: .65rem; color: var(--secondary); font-size: .9375rem
 .certificate-copy h3 { margin: .4rem 0; font-size: clamp(1.4rem, 3vw, 2.2rem); text-wrap: wrap; }
 .certificate-copy p + p { margin-top: .55rem; }
 .certificate-copy .learning-area { font-size: .95rem; }
+.credential-feature {
+  margin-bottom: 1.5rem; padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line); background: var(--surface);
+}
+.credential-feature h3 { margin: .4rem 0 .6rem; }
+.credential-feature .gallery-grid { margin-top: 1rem; }
+.credential-feature figure { background: white; }
+.certificate-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.certificate-pair figure { min-width: 0; }
+.reading .screen-frame { margin-top: 1.4rem; }
 @media (max-width: 44rem) {
   .credential-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .credential-controls label:first-child { grid-column: 1 / -1; }
@@ -373,6 +383,7 @@ figcaption { padding-block: .65rem; color: var(--secondary); font-size: .9375rem
   .case-brand { align-items: flex-start; flex-wrap: wrap; }
   .project-logo { order: -1; }
   .credential-controls { grid-template-columns: 1fr; }
+  .certificate-pair { grid-template-columns: 1fr; }
 }
 .site-footer { border-top: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3.5rem); background: #eeeff2; }
 .footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2.5rem; }
