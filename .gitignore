@@ -1,0 +1,32 @@
+# Local tooling and draft material
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+.env
+.env.*
+*.log
+private/
+drafts/
+preview-artifacts/
+
+# Keep unpublished engineering assets and raw documents outside the repository
+*.[fF]3[dDzZ]
+*.[sS][tT][eE][pP]
+*.[sS][tT][pP]
+*.[sS][tT][lL]
+*.[dD][wW][gG]
+*.[dD][xX][fF]
+*.[dD][oO][cC]*
+*.[xX][lL][sS]*
+*.[pP][dD][fF]
+*.[aA][vV][iI]
+*.zip
+*.7z
+*.pem
+*.key
+
+# Reserved exact filename for a future reviewed and approved public CV
+!/assets/documents/ang-rui-yang-cv.pdf
