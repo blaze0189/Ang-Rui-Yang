@@ -1,16 +1,16 @@
 # Ang Rui Yang Portfolio
 
-Portfolio V0.1 is a static website for my computing studies, professional experience and independent Aerotech project. It uses HTML, shared CSS and a small vanilla JavaScript module. Navigation, page content and expandable sections work with JavaScript disabled. No build step, framework or service is required.
+Portfolio V0.2 is a static website for my computing studies, professional experience and independent Aerotech project. It uses HTML, shared CSS and a small vanilla JavaScript module. Navigation, page content and expandable sections work with JavaScript disabled. No build step, framework or service is required. See the [changelog](CHANGELOG.md) and [content guide](CONTENT_GUIDE.md).
 
 ## Local preview
 
-Open a terminal in this checkout in VS Code. Run:
+Open `index.html` directly in your browser to review the public-source version. For an HTTP preview, serve an isolated copy containing only the website files. Run this command from that copy:
 
 ```powershell
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Stop the server with Ctrl+C. The regular pages can also be opened directly from `index.html`. Python's simple server returns its own error page for missing URLs. GitHub Pages uses `404.html`; the custom 404 recovery links use the repository prefix `/Ang-Rui-Yang/` so they also work when a missing URL is deeply nested. If the site ever moves to a different base path or custom domain, update those two links.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Stop the server with Ctrl+C. Keep the raw intake and local review records outside the served directory. Python's simple server returns its own missing-page response. GitHub Pages uses `404.html` with recovery links under `/Ang-Rui-Yang/`, including when a missing URL is deeply nested. Update those two links if the hosting base path changes.
 
 ## Site structure
 
@@ -20,7 +20,7 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Stop the server with Ctrl
 | `about.html` | Educational journey, interests and technical development |
 | `projects.html` and `projects/aerotech.html` | Project listing and Aerotech case study |
 | `experience.html` | Internship, service-learning and technical experience |
-| `credentials.html` | Education, recognition, certifications and testimonial availability |
+| `credentials.html` | Education, recognition and testimonial availability |
 | `cv.html` | Professional introduction and CV release status |
 | `404.html` and `.nojekyll` | Custom missing-page response and static GitHub Pages serving |
 | `css/style.css` and `js/main.js` | Shared layout, reusable components and mobile navigation |
@@ -40,12 +40,14 @@ Replace the empty journal notice with a reviewed entry inside `.journal`. Copy t
 <details class="journal-entry">
   <summary><time datetime="YYYY-MM-DD">Display date</time> · Version · Entry title</summary>
   <div class="entry-body">
-    <p class="meta">Development status</p>
+    <p class="meta">Development status and milestone</p>
     <h3>Technical summary</h3>
     <p>What was done and what the evidence supports.</p>
     <h3>Design decisions</h3>
     <p>Public rationale for the choices made.</p>
     <!-- Insert approved figures or video here. -->
+    <h3>Observations and limitations</h3>
+    <p>Separate observed issues and measured results from assumptions and limitations.</p>
     <h3>Lessons learned</h3>
     <p>What changed in the approach.</p>
     <h3>Next objectives</h3>
@@ -56,9 +58,9 @@ Replace the empty journal notice with a reviewed entry inside `.journal`. Copy t
 
 ## Add approved images and video
 
-Create `assets/images/aerotech/`, `assets/images/expedition/` or `assets/videos/` when there is an approved file to place there. Add the original media in the relevant card, gallery or case-study section. Use `figure` and `figcaption` for captions, `alt` for meaningful images and `loading="lazy"` for below-the-fold images. Put gallery figures inside a `div.gallery-grid` within the corresponding expandable gallery.
+Review raw media in the ignored intake first. Prepare optimised copies in a separate local preview. After explicit approval, copy only the derivatives into versioned folders under `assets/`. Use `figure`, `figcaption`, descriptive alternatives, width and height and lazy loading below the fold. See the [content guide](CONTENT_GUIDE.md) for markup and review steps.
 
-For video, use `<video controls playsinline preload="metadata">` with an approved MP4 or WebM source. Supply captions when the audio carries information, and provide enough text to explain silent footage. Label the historical CAD video **AOT V1.0** regardless of its source filename. Identify the version, what the media shows and whether it depicts a CAD concept, physical prototype or test. Leave the V1.2 placeholder in place until a specific asset is approved.
+For video, use `<video controls playsinline preload="metadata">` with an approved browser-compatible source and a genuine poster frame. Supply captions for informative audio and describe silent footage in text. The historical Fusion 360 animation shows **AOT V1.1**. AOT V0.1 is the earlier Onshape concept. V1.2 is the current development and requires individual asset clearance.
 
 ## Update the CV
 
@@ -74,14 +76,14 @@ See GitHub’s [publishing source guide](https://docs.github.com/en/pages/gettin
 
 ## Privacy
 
-Keep original CAD, drawings, raw journals, budgets, supplier records, personal documents and secrets outside the checkout. The ignore rules reduce accidental staging. Files that have already been tracked can still remain in Git history. Inspect exports for hidden content and metadata. Review expedition images for consent and remove identifying details that are outside the approval. Publish only selected, approved testimonial excerpts and omit contact details, signatures and the original PDFs.
+Keep original CAD files, drawings, raw journals, budgets, supplier records, personal documents and secrets outside the website. The raw media intake and local review record are ignored. Files already tracked can remain in Git history. Inspect derivatives for visible private details, hidden content and metadata. Named testimonial quotations require the relevant author's approval of public attribution. Retain the neutral availability statement until that approval is confirmed.
 
 ## Content awaiting input
 
-- Approved V1.0 CAD stills or footage, with captions and any selected development notes.
+- Public-use decisions for the historical V0.1 and V1.1 images, animation and prototype photos.
 - Approved expedition photographs and permission to publish identifiable people.
 - A public-approved CV E, with its contact, graduation and portfolio placeholders resolved as appropriate.
-- Approved testimonial excerpts and verified evidence for any additional certifications, awards or achievements.
+- Confirmation of both referees’ approval for public quotation and attribution. Add certifications or awards only when evidence is supplied.
 - Selected journal entries and any reviewed experimental results. V1.2 mechanical media requires separate approval.
 
-V0.1 has one project and text-only placeholders for pending assets. The journal, gallery and CV preview are ready for approved content. There is no contact form, analytics or backend.
+The public source contains one case study and placeholders for assets awaiting approval. The private review copy is kept separate from the publishing source. The site has no backend.

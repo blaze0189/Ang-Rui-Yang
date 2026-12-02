@@ -11,6 +11,9 @@ __pycache__/
 private/
 drafts/
 preview-artifacts/
+/src/
+/.local-review/
+/.local-preview/
 
 # Keep unpublished engineering assets and raw documents outside the repository
 *.[fF]3[dDzZ]
