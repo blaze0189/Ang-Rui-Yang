@@ -31,5 +31,5 @@ preview-artifacts/
 *.pem
 *.key
 
-# Reserved exact filename for a future reviewed and approved public CV
-!/assets/documents/ang-rui-yang-cv.pdf
+# Allow only the CV PDF linked from cv.html
+!/assets/CV/CV_E-update.pdf
