@@ -45,6 +45,7 @@
         </video>
         <figcaption id="attendance-caption">A 36-second walkthrough captured in the Django app with fictional student records.</figcaption>
       </figure>
+      <p class="note"><strong>Why I kept manual refresh.</strong> In my setup, the live-update prototype needed a server reachable over the internet. During testing, there was a noticeable delay between a student checking in and the mark appearing on the teacher’s dashboard. I used manual refresh in the demo to show how teachers could see the recorded check-in.</p>
       <ol class="plain-list coursework-steps">
         <li><strong>Import a roster.</strong> Choose a class and upload a CSV or Excel file with the student roster.</li>
         <li><strong>Open Attendance.</strong> Select the class to see its roster and the link students use to check in.</li>
@@ -56,7 +57,6 @@
       <div class="section-heading coursework-heading"><h2 id="my-contribution">What I built</h2></div>
       <div class="coursework-copy">
         <p>I built the roster importer, class dashboard, student check-in form and session history for my CS50W capstone. I used Django models to link students to classes and keep each saved session associated with its attendance marks.</p>
-        <p>I kept dashboard updates refresh-based after testing an unreliable live-update prototype.</p>
       </div>
     </section>
   </main>
