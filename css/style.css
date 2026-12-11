@@ -1,5 +1,7 @@
 :root {
   color-scheme: light;
+  --site-header-height: 4.85rem;
+  scroll-padding-block-start: var(--site-header-height);
   --paper: #fafaf9;
   --surface: #f0f1f3;
   --ink: #171717;
@@ -66,7 +68,7 @@ video { aspect-ratio: 16 / 9; background: #171717; }
 figcaption { padding-block: .65rem; color: var(--secondary); font-size: .9375rem; }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   z-index: 5;
   top: .6rem;
   left: .6rem;
@@ -76,7 +78,13 @@ figcaption { padding-block: .65rem; color: var(--secondary); font-size: .9375rem
   border: 1px solid var(--blue);
 }
 .skip-link:focus { transform: none; }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
 .header-row {
   display: flex;
   align-items: center;
@@ -131,6 +139,11 @@ figcaption { padding-block: .65rem; color: var(--secondary); font-size: .9375rem
   background: transparent;
   border: 1px solid var(--line);
   cursor: pointer;
+}
+.nav-toggle:hover, .nav-toggle[aria-expanded="true"] {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue-dark);
 }
 .theme-control {
   position: relative;
@@ -470,11 +483,20 @@ figcaption { padding-block: .65rem; color: var(--secondary); font-size: .9375rem
   .hero-bottom { grid-template-columns: 1fr; }
 }
 @media (max-width: 46rem) {
+  :root { --site-header-height: 4.05rem; }
+  .site-header:not(.is-enhanced) { position: static; }
   .header-row { min-height: 4rem; column-gap: .45rem; }
   .nav-toggle { margin-inline-start: auto; }
   .header-row .theme-control { margin-inline-start: 0; }
   .site-nav { flex-basis: 100%; padding-bottom: .5rem; }
   .site-nav ul { column-gap: 1rem; row-gap: 0; }
+  .site-nav.is-enhanced {
+    max-block-size: 50vh;
+    max-block-size: 50dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: .45rem .5rem .55rem;
+  }
   .site-nav.is-enhanced ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-nav.is-enhanced a { width: 100%; }
   .site-nav.is-enhanced a[aria-current]::after { width: 2rem; }

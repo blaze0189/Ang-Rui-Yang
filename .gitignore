@@ -1,5 +1,6 @@
 # Local tooling and draft material
 .vscode/
+/.vercel/
 .idea/
 .DS_Store
 Thumbs.db

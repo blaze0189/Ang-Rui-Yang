@@ -1,7 +1,8 @@
 const toggle = document.querySelector(".nav-toggle");
 const navigation = document.getElementById("site-nav");
+const header = toggle?.closest(".site-header");
 
-if (toggle && navigation) {
+if (toggle && navigation && header) {
   const mobileLayout = window.matchMedia("(max-width: 46rem)");
 
   function setMenu(open) {
@@ -23,11 +24,24 @@ if (toggle && navigation) {
   }
 
   navigation.classList.add("is-enhanced");
+  header.classList.add("is-enhanced");
   syncLayout();
+
+  if (typeof ResizeObserver !== "undefined") {
+    const headerSize = new ResizeObserver(([entry]) => {
+      const height = entry.borderBoxSize?.[0]?.blockSize ?? header.offsetHeight;
+      document.documentElement.style.setProperty("--site-header-height", `${Math.ceil(height)}px`);
+    });
+    headerSize.observe(header, { box: "border-box" });
+  }
   mobileLayout.addEventListener("change", syncLayout);
 
   toggle.addEventListener("click", () => {
     setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  header.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
   });
 
   document.addEventListener("keydown", (event) => {
